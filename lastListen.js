@@ -102,6 +102,46 @@ class LastListen extends HTMLElement {
       shadow.appendChild(content);
     }
 
+    const sheet = new CSSStyleSheet();
+    const style = `
+      :host {
+        display: block;
+        visibility: hidden;
+        transition: opacity 150ms ease-in-out;
+        margin: auto; text-align: center;
+      }
+
+      :host(.is-visible) {
+        visibility: visible; padding: 1em;
+      }
+
+      :host(.is-playing) {
+        animation: marquee 20s linear infinite;
+        white-space: nowrap;
+      }
+
+      :host(.is-playing:hover) {
+        animation-play-state: paused;
+      }
+
+      :host::part(a) {
+        text-decoration: none;
+      }
+
+      @keyframes marquee {
+        0% {
+          transform: translateX(100%);
+        }
+
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+    `;
+    sheet.replaceSync(style);
+    shadow.adoptedStyleSheets = [sheet];
+    this.classList.add("is-visible");
+
     if (isNowPlaying) {
       this.classList.add("is-playing");
     }
