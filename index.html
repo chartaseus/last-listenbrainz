@@ -1,6 +1,28 @@
-<!DOCTYPE html>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<script src="./lastListen.js"></script>
-<title>Last Listen</title>
-<last-listen data-username="user"></last-listen>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <style>
+      ::part(a) {
+        color: rosybrown;
+      }
+
+      ::part(span) {
+        color: dimgray;
+      }
+
+      .last-listen-container {
+        overflow-x: hidden;
+      }
+    </style>
+    <title>last-listen</title>
+  </head>
+  <body>
+    <h1>Last Listen</h1>
+    <div class="last-listen-container">
+      <last-listen data-username="user"></last-listen>
+    </div>
+    <script src="./lastListen.js"></script>
+  </body>
+</html>
