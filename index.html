@@ -1,28 +1,17 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <style>
-      ::part(a) {
-        color: rosybrown;
-      }
-
-      ::part(span) {
-        color: dimgray;
-      }
-
-      .last-listen-container {
-        overflow-x: hidden;
-      }
-    </style>
-    <title>last-listen</title>
-  </head>
-  <body>
-    <h1>Last Listen</h1>
-    <div class="last-listen-container">
-      <last-listen data-username="user"></last-listen>
-    </div>
-    <script src="./lastListen.js" defer></script>
-  </body>
-</html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<style>
+  body { font-family: monospace }
+  h1 { text-align: center }
+  ::part(a) { color: rosybrown }
+  ::part(span) { color: dimgray }
+  .last-listen-container { overflow-x: hidden }
+</style>
+<script src="https://raw.githack.com/chartaseus/last-listenbrainz/main/lastListen.js" defer></script>
+<title>last-listen</title>
+<h1>Last Listen Demo</h1>
+<div class="last-listen-container">
+  <last-listen data-username="semenjana"></last-listen>
+</div>
+<p>This is a page showcasing the track I [am currently playing][recently played]. The widget above moves when I'm currently listening to a song. If you want this on your own website, go to <a href="https://github.com/chartaseus/last-listenbrainz/tree/main#readme-ov-file">this repository</a> to learn how.</p>
