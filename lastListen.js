@@ -13,14 +13,19 @@ class LastListen extends HTMLElement {
     fetch(playingNowEndpoint)
       .then((response) => {
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+          if (response.status === 404) {
+            return response.json().then((body) => Promise.reject(body));
+          }
+          throw new Error(`last-listen error: ${response.status}`);
         }
 
         return response.json();
       })
       .then((playingNow) => {
-        if (playingNow.payload.listens.length === 0) {
-          return Promise.reject(new Error("Not currently playing any track."));
+        const notPlaying = playingNow.payload.listens.length === 0;
+
+        if (notPlaying) {
+          return Promise.reject({ notPlaying });
         }
 
         return playingNow;
@@ -29,18 +34,23 @@ class LastListen extends HTMLElement {
         (playingNow) => {
           return playingNow;
         },
-        () => {
-          // not currently playing
-          const recentListenUrl = `/1/user/${username}/listens?count=1`;
-          const recentListenEndpoint = new URL(recentListenUrl, base);
+        (reason) => {
+          if (reason.code === 404) {
+            throw new Error(`last-listen error: ${reason.error}`);
+          } else if (reason.notPlaying) {
+            const recentListenUrl = `/1/user/${username}/listens?count=1`;
+            const recentListenEndpoint = new URL(recentListenUrl, base);
 
-          return fetch(recentListenEndpoint).then((response) => {
-            if (!response.ok) {
-              throw new Error(`HTTP ${response.status}`);
-            }
+            return fetch(recentListenEndpoint).then((response) => {
+              if (!response.ok) {
+                throw new Error(`last-listen error: ${response.status}`);
+              }
 
-            return response.json();
-          });
+              return response.json();
+            });
+          } else {
+            throw new Error(`last-listen error: ${response.status}`);
+          }
         },
       )
       .then((data) => {
