@@ -56,45 +56,51 @@ class LastListen extends HTMLElement {
       .then((data) => {
         const track = data.payload.listens[0].track_metadata;
         const isPlaying = data.payload.listens[0].playing_now ?? false;
-        const { track_name, artist_name } = track;
-        const trackMBID = track.mbid_mapping?.recording_mbid;
-        const artistMBID = track.mbid_mapping?.artist_mbids?.[0];
+        const { track_name, artist_name, mbid_mapping } = track;
 
-        this.render(isPlaying, track_name, trackMBID, artist_name, artistMBID);
+        this.render(isPlaying, track_name, artist_name, mbid_mapping);
       })
       .catch((e) => console.error(e.message));
   }
 
-  render(isNowPlaying, trackName, trackMBID, artistName, artistMBID) {
+  render(isNowPlaying, trackName, artistName, mbidMapping) {
+    const shadow = this.attachShadow({ mode: "open" });
+
     const title = document.createElement("span");
     title.textContent = isNowPlaying
       ? "♪ now playing: "
       : "♪ recently played: ";
     title.part = "span";
 
-    const trackUrl = document.createElement("a");
-    trackUrl.href = trackMBID
-      ? `https://listenbrainz.org/track/${trackMBID}`
-      : "#";
-    trackUrl.textContent = trackName;
-    trackUrl.part = "a";
-
-    const by = document.createElement("span");
-    by.textContent = " by ";
-    by.part = "span";
-
-    const artistUrl = document.createElement("a");
-    artistUrl.href = artistMBID
-      ? `https://listenbrainz.org/artist/${artistMBID}`
-      : "#";
-    artistUrl.textContent = artistName;
-    artistUrl.part = "a";
-
-    const shadow = this.attachShadow({ mode: "open" });
     shadow.appendChild(title);
-    shadow.appendChild(trackUrl);
-    shadow.appendChild(by);
-    shadow.appendChild(artistUrl);
+
+    if (mbidMapping) {
+      const { recording_mbid, artist_mbids } = mbidMapping;
+
+      const trackUrl = document.createElement("a");
+      trackUrl.href = `https://listenbrainz.org/track/${recording_mbid}`;
+      trackUrl.textContent = trackName;
+      trackUrl.part = "a";
+
+      const by = document.createElement("span");
+      by.textContent = " by ";
+      by.part = "span";
+
+      const artistUrl = document.createElement("a");
+      artistUrl.href = `https://listenbrainz.org/artist/${artist_mbids[0]}`;
+      artistUrl.textContent = artistName;
+      artistUrl.part = "a";
+
+      shadow.appendChild(trackUrl);
+      shadow.appendChild(by);
+      shadow.appendChild(artistUrl);
+    } else {
+      const content = document.createElement("span");
+      content.textContent = `${trackName} by ${artistName}`;
+      content.part = "span";
+
+      shadow.appendChild(content);
+    }
 
     if (isNowPlaying) {
       this.classList.add("is-playing");
