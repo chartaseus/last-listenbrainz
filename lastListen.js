@@ -74,33 +74,33 @@ class LastListen extends HTMLElement {
 
     shadow.appendChild(title);
 
-    if (mbidMapping) {
-      const { recording_mbid, artist_mbids } = mbidMapping;
+    if (mbidMapping?.recording_mbid && mbidMapping?.artist_mbids) {
+					const { recording_mbid, artist_mbids } = mbidMapping;
 
-      const trackUrl = document.createElement("a");
-      trackUrl.href = `https://listenbrainz.org/track/${recording_mbid}`;
-      trackUrl.textContent = trackName;
-      trackUrl.part = "a";
+					const trackUrl = document.createElement("a");
+					trackUrl.href = `https://listenbrainz.org/track/${recording_mbid}`;
+					trackUrl.textContent = trackName;
+					trackUrl.part = "a";
 
-      const by = document.createElement("span");
-      by.textContent = " by ";
-      by.part = "span";
+					const by = document.createElement("span");
+					by.textContent = " by ";
+					by.part = "span";
 
-      const artistUrl = document.createElement("a");
-      artistUrl.href = `https://listenbrainz.org/artist/${artist_mbids[0]}`;
-      artistUrl.textContent = artistName;
-      artistUrl.part = "a";
+					const artistUrl = document.createElement("a");
+					artistUrl.href = `https://listenbrainz.org/artist/${artist_mbids[0]}`;
+					artistUrl.textContent = artistName;
+					artistUrl.part = "a";
 
-      shadow.appendChild(trackUrl);
-      shadow.appendChild(by);
-      shadow.appendChild(artistUrl);
-    } else {
-      const content = document.createElement("span");
-      content.textContent = `${trackName} by ${artistName}`;
-      content.part = "span";
+					shadow.appendChild(trackUrl);
+					shadow.appendChild(by);
+					shadow.appendChild(artistUrl);
+				} else {
+					const content = document.createElement("span");
+					content.textContent = `${trackName} by ${artistName}`;
+					content.part = "span";
 
-      shadow.appendChild(content);
-    }
+					shadow.appendChild(content);
+				}
 
     const sheet = new CSSStyleSheet();
     const style = `
